@@ -19,6 +19,7 @@ Nobody needs to run a deploy command.
    - Deploy command: `npx wrangler deploy`
    - Preview command (for branches other than `main`): leave Cloudflare's default (`npx wrangler preview`), which gives each pull request its own preview URL
    - Production branch: `main`
+   - Node version: read from `.node-version` in the repo (Astro needs Node 22 or newer). The dashboard variable `NODE_VERSION=22` does the same job.
 3. Under the Worker's **Settings → Domains & Routes**, add the custom domains `lmtautah.org` and `www.lmtautah.org`.
 4. Check that https://lmtautah.org loads and that https://lmtautah.org/does-not-exist shows the site's 404 page.
 
