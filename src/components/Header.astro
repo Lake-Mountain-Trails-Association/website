@@ -1,0 +1,97 @@
+---
+/**
+ * Site header: logo, the main menu, and the Donate call-to-action button.
+ *
+ * At header size (about 56px tall) the full logo's lettering is too small to
+ * read, so the header uses the acronym logo with the site name as text beside
+ * it whenever there's room. The full logo appears in the home page Hero.
+ */
+import Nav from "./Nav.astro";
+import Button from "./Button.astro";
+import { site } from "../site.config";
+import logoAcronym from "../assets/brand/lmta-logo-acronym.svg";
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="/" aria-label={`${site.name}: home`}>
+      <img src={logoAcronym.src} width={logoAcronym.width} height={logoAcronym.height} alt="" />
+      <span class="site-header__name">{site.name}</span>
+    </a>
+
+    <Nav />
+
+    <Button href={site.links.donate} variant="primary" class="site-header__donate">Donate</Button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative; /* anchors the small-screen dropdown menu */
+    z-index: 10;
+    background-color: var(--color-header-bg);
+    border-top: 4px solid var(--color-primary);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .site-header__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-right: auto;
+    color: var(--color-primary-dark);
+    text-decoration: none;
+  }
+
+  .site-header__brand img {
+    display: block;
+    width: auto;
+    height: 3rem;
+  }
+
+  /* The acronym logo can't say the full name, so show it as text beside the logo when there's room. */
+  .site-header__name {
+    display: none;
+    max-width: 10rem;
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: 0.95rem;
+    line-height: 1.15;
+  }
+
+  @media (min-width: 30rem) {
+    .site-header__name {
+      display: block;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .site-header__inner {
+      gap: var(--space-3);
+    }
+
+    .site-header__brand img {
+      height: 3.5rem;
+    }
+
+    /* Between the wide-menu breakpoint and here there's only room for the logo. */
+    .site-header__name {
+      display: none;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .site-header__name {
+      display: block;
+    }
+  }
+</style>

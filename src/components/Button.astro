@@ -1,0 +1,66 @@
+---
+/**
+ * A link styled as a button. `primary` is the call to action (Donate);
+ * `secondary` is an outlined button for everything else.
+ * External links (http/https) open in the same tab, like any other link.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
+  href: string;
+  variant?: "primary" | "secondary";
+}
+
+const { href, variant = "primary", class: className, ...rest } = Astro.props;
+---
+
+<a href={href} class:list={["button", `button--${variant}`, className]} {...rest}><slot /></a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem; /* comfortable touch target */
+    padding: var(--space-2) var(--space-4);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .button--primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+    box-shadow: var(--shadow);
+  }
+
+  .button--primary:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
+
+  .button--secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-primary-dark);
+    color: var(--color-primary-dark);
+  }
+
+  .button--secondary:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-surface);
+  }
+</style>

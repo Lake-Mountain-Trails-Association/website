@@ -1,0 +1,333 @@
+---
+/**
+ * Main menu, built from `nav` in src/site.config.ts.
+ *
+ * Small screens: a "Menu" button (aria-expanded / aria-controls) shows and
+ * hides the list, and submenu links are listed indented under their parent.
+ * Wide screens: a horizontal bar; each dropdown opens on hover, on keyboard
+ * focus, or with its arrow button (for touch). Escape closes whatever is open.
+ *
+ * Without JavaScript the toggle buttons stay hidden and the full menu is
+ * shown, so the site is always navigable.
+ */
+import { nav } from "../site.config";
+
+/** Compare paths with a trailing slash so "/about" and "/about/" match. */
+const norm = (path: string) => (path.endsWith("/") ? path : `${path}/`);
+const current = norm(Astro.url.pathname);
+const isCurrent = (href: string) => norm(href) === current;
+---
+
+<nav class="nav" aria-label="Main" data-nav>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" hidden data-nav-toggle>
+    <svg class="nav__toggle-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+      <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"></path>
+    </svg>
+    <span>Menu</span>
+  </button>
+
+  <ul class="nav__menu" id="nav-menu">
+    {
+      nav.map((item, i) => {
+        const inSection = isCurrent(item.href) || (item.children ?? []).some((c) => isCurrent(c.href));
+        const subId = `nav-sub-${i}`;
+        return (
+          <li class:list={["nav__item", { "nav__item--parent": item.children?.length, "is-current": inSection }]}>
+            <a class="nav__link" href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+            {item.children?.length ? (
+              <>
+                <button
+                  class="nav__sub-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={subId}
+                  hidden
+                  data-nav-sub-toggle
+                >
+                  <span class="visually-hidden">{item.label} submenu</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </svg>
+                </button>
+                <ul class="nav__submenu" id={subId}>
+                  {item.children.map((child) => (
+                    <li>
+                      <a class="nav__sublink" href={child.href} aria-current={isCurrent(child.href) ? "page" : undefined}>
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
+
+<script>
+  // Progressive enhancement: reveal the toggle buttons and wire them up.
+  const navEl = document.querySelector<HTMLElement>("[data-nav]");
+  if (navEl) {
+    const toggle = navEl.querySelector<HTMLButtonElement>("[data-nav-toggle]")!;
+    const subToggles = Array.from(navEl.querySelectorAll<HTMLButtonElement>("[data-nav-sub-toggle]"));
+
+    navEl.classList.add("is-enhanced");
+    toggle.hidden = false;
+    subToggles.forEach((b) => (b.hidden = false));
+
+    const setOpen = (button: HTMLButtonElement, open: boolean) => button.setAttribute("aria-expanded", String(open));
+    const isOpen = (button: HTMLButtonElement) => button.getAttribute("aria-expanded") === "true";
+    const closeSubs = (except?: HTMLButtonElement) => subToggles.forEach((b) => b !== except && setOpen(b, false));
+
+    toggle.addEventListener("click", () => setOpen(toggle, !isOpen(toggle)));
+
+    subToggles.forEach((button) =>
+      button.addEventListener("click", () => {
+        const open = !isOpen(button);
+        closeSubs(button);
+        setOpen(button, open);
+      }),
+    );
+
+    // Escape closes open menus and returns focus to the button that opened them.
+    navEl.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      const openSub = subToggles.find(isOpen);
+      if (openSub) {
+        setOpen(openSub, false);
+        openSub.focus();
+      } else if (isOpen(toggle)) {
+        setOpen(toggle, false);
+        toggle.focus();
+      }
+    });
+
+    // Clicking or tabbing away closes a submenu, and leaving the nav closes the menu.
+    const closeOutside = (target: EventTarget | null) => {
+      const node = target instanceof Node ? target : null;
+      subToggles.forEach((b) => {
+        if (!node || !b.parentElement?.contains(node)) setOpen(b, false);
+      });
+      if (!node || !navEl.contains(node)) setOpen(toggle, false);
+    };
+    document.addEventListener("click", (event) => closeOutside(event.target));
+    document.addEventListener("focusin", (event) => closeOutside(event.target));
+
+    // Leaving the small-screen layout resets the menu button.
+    window.matchMedia("(min-width: 60rem)").addEventListener("change", () => setOpen(toggle, false));
+  }
+</script>
+
+<style>
+  .nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-ui);
+    cursor: pointer;
+  }
+
+  .nav__toggle[hidden],
+  .nav__sub-toggle[hidden] {
+    display: none;
+  }
+
+  .nav__toggle[aria-expanded="true"] {
+    border-color: var(--color-primary-dark);
+  }
+
+  .nav__menu,
+  .nav__submenu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav__link,
+  .nav__sublink {
+    display: block;
+    color: var(--color-ink);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-ui);
+    text-decoration: none;
+  }
+
+  .nav__link:hover,
+  .nav__sublink:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .nav__link[aria-current="page"],
+  .nav__sublink[aria-current="page"] {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
+  }
+
+  .nav__sub-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .nav__sub-toggle svg {
+    transition: transform 0.15s ease;
+  }
+
+  .nav__sub-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 59.99rem) {
+    /* The open menu drops down below the whole header. */
+    .nav__menu {
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      z-index: 20;
+      max-height: calc(100vh - 100%);
+      overflow-y: auto;
+      padding: var(--space-2) var(--space-3) var(--space-4);
+      background-color: var(--color-header-bg);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow);
+    }
+
+    /* Without JS the menu is a plain list in the page flow. */
+    .nav:not(.is-enhanced) .nav__menu {
+      position: static;
+      box-shadow: none;
+      border: 0;
+    }
+
+    .nav.is-enhanced .nav__toggle[aria-expanded="false"] + .nav__menu {
+      display: none;
+    }
+
+    .nav__item {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav__item:last-child {
+      border-bottom: 0;
+    }
+
+    .nav__link {
+      padding: var(--space-3) 0;
+    }
+
+    /* Submenus are always listed, indented, inside the open menu. */
+    .nav__sub-toggle {
+      display: none !important;
+    }
+
+    .nav__submenu {
+      padding: 0 0 var(--space-3) var(--space-3);
+    }
+
+    .nav__sublink {
+      padding: var(--space-2) 0;
+      font-weight: var(--font-weight-ui);
+    }
+  }
+
+  /* ---------- Wide screens ---------- */
+  @media (min-width: 60rem) {
+    .nav__toggle {
+      display: none !important;
+    }
+
+    .nav__menu {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .nav__item {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav__link {
+      padding: var(--space-2) var(--space-2);
+      white-space: nowrap;
+    }
+
+    .nav__item--parent .nav__link {
+      padding-right: 0;
+    }
+
+    .nav__item.is-current > .nav__link {
+      color: var(--color-primary-dark);
+    }
+
+    .nav__submenu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 20;
+      display: none;
+      min-width: 15rem;
+      padding: var(--space-2) 0;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-top: 3px solid var(--color-primary);
+      border-radius: 0 0 var(--radius) var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /*
+     * Open on hover or via the arrow button (keyboard and touch). Without JS
+     * there is no arrow button, so keyboard focus inside the item opens it.
+     */
+    .nav__item--parent:hover > .nav__submenu,
+    .nav__sub-toggle[aria-expanded="true"] + .nav__submenu,
+    .nav:not(.is-enhanced) .nav__item--parent:focus-within > .nav__submenu {
+      display: block;
+    }
+
+    .nav__sublink {
+      padding: var(--space-2) var(--space-3);
+      font-weight: var(--font-weight-ui);
+      white-space: nowrap;
+    }
+
+    .nav__sublink:hover {
+      background-color: var(--color-surface-alt);
+    }
+  }
+</style>

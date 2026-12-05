@@ -1,0 +1,3 @@
+# Lake Mountain Trails Association: all pages may be crawled.
+User-agent: *
+Allow: /

@@ -1,0 +1,24 @@
+---
+/**
+ * Every markdown page in src/content/pages except `home` (which index.astro
+ * renders) and drafts. The URL is the file name: about.md -> /about/.
+ */
+import type { GetStaticPaths } from "astro";
+import { getCollection, render } from "astro:content";
+import PageLayout from "../layouts/PageLayout.astro";
+import ContactDetails from "../components/ContactDetails.astro";
+
+export const getStaticPaths = (async () => {
+  const pages = await getCollection("pages", (entry) => !entry.data.draft && entry.id !== "home");
+  return pages.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, banner } = entry.data;
+---
+
+<PageLayout title={title} description={description} banner={banner}>
+  <Content />
+  {entry.id === "contact" && <ContactDetails slot="after" />}
+</PageLayout>

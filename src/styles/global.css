@@ -1,0 +1,414 @@
+/*
+ * Base styles: reset, typography, page and prose layout, and the three
+ * content blocks pages may use (.gallery, .callout, .profile; see
+ * docs/ARCHITECTURE.md). Use only the variables from tokens.css here.
+ */
+
+/* ---------- Light reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+main:focus {
+  outline: none; /* focused only by the skip link */
+}
+
+img,
+svg,
+picture,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.2;
+  color: var(--color-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.875rem, 1.4rem + 2vw, 2.625rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+h4 {
+  font-size: 1.125rem;
+}
+
+h5,
+h6 {
+  font-size: 1rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+  text-decoration-thickness: 2px;
+}
+
+strong,
+b {
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- Accessibility helpers ---------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-surface);
+  color: var(--color-primary-dark);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  border: 2px solid var(--color-primary-dark);
+  border-radius: var(--radius);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Page layout ---------- */
+.page {
+  width: 100%;
+  max-width: calc(var(--prose-width) + 2 * var(--space-3));
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-3) 0;
+}
+
+.page__title {
+  margin: 0 0 var(--space-4);
+}
+
+/* ---------- Prose (rendered markdown) ---------- */
+.prose {
+  max-width: var(--prose-width);
+  overflow-wrap: break-word;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose table,
+.prose pre {
+  margin-block: 0 var(--space-3);
+}
+
+.prose h2 {
+  margin: var(--space-5) 0 var(--space-3);
+}
+
+.prose h3 {
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.prose h4,
+.prose h5,
+.prose h6 {
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+/* A heading straight after another heading needs less space. */
+.prose :is(h2, h3, h4) + :is(h3, h4, h5) {
+  margin-top: var(--space-3);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: var(--space-4);
+}
+
+.prose li {
+  margin-bottom: var(--space-1);
+}
+
+.prose li::marker {
+  color: var(--color-primary-dark);
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-top: var(--space-1);
+  margin-bottom: 0;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding: var(--space-2) var(--space-4);
+  border-left: 4px solid var(--color-secondary);
+  color: var(--color-ink-muted);
+  font-style: italic;
+}
+
+.prose hr {
+  margin: var(--space-5) 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.prose p > img:only-child {
+  margin-inline: auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.prose th,
+.prose td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.prose th {
+  background-color: var(--color-surface-alt);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-dark);
+}
+
+.prose code {
+  padding: 0.1em 0.3em;
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius);
+  font-size: 0.9em;
+}
+
+/* ---------- Content block: .gallery ---------- */
+/*
+ * Markdown wraps the images in <p> (one per image, or one around several if
+ * they're on consecutive lines). display: contents lets every image become a
+ * grid cell either way, and aspect-ratio + object-fit makes mixed photo
+ * sizes line up as equal thumbnails.
+ */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+}
+
+.gallery p {
+  display: contents;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: 0;
+  border-radius: var(--radius);
+  background-color: var(--color-surface-alt);
+}
+
+.gallery a {
+  display: block;
+  border-radius: var(--radius);
+}
+
+/* ---------- Content block: .callout ---------- */
+.callout {
+  margin-block: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.callout > :first-child {
+  margin-top: 0;
+}
+
+.callout > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Content block: .profile ---------- */
+/*
+ * Photo first, then the text. Stacked on small screens; on wide screens the
+ * photo (max 220px wide) sits beside the text.
+ */
+.profile {
+  margin-block: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.profile > :first-child {
+  max-width: 220px;
+  margin: 0 0 var(--space-3);
+}
+
+.profile > :first-child img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.profile > :nth-child(2) {
+  margin-top: 0;
+}
+
+.profile > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 40rem) {
+  /*
+   * The photo floats left and every text block keeps a left margin the width
+   * of the photo column, so text never wraps underneath the photo.
+   */
+  .profile {
+    display: flow-root;
+  }
+
+  .profile > :first-child {
+    float: left;
+    width: 220px;
+    margin: 0;
+  }
+
+  .profile > :not(:first-child) {
+    margin-left: calc(220px + var(--space-4));
+  }
+}
+
+/* ---------- Content block: .logos ---------- */
+/* A row of sponsor or partner logos, shown whole (never cropped). */
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+  margin-block: var(--space-4);
+}
+
+.logos p {
+  display: contents;
+}
+
+.logos img {
+  height: 4rem;
+  width: auto;
+  max-width: 12rem;
+  object-fit: contain;
+  border-radius: 0;
+}

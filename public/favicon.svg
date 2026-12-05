@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Lake Mountain Trails Association</title>
+  <defs>
+    <clipPath id="d"><path d="M16 1.5 30.5 16 16 30.5 1.5 16Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#d)">
+    <rect width="32" height="16" fill="#8dd249"/>
+    <rect y="16" width="32" height="16" fill="#6cc3e4"/>
+    <path d="M5 15.2 10.2 9.6 12.4 11.6 16.6 6.4 20.6 11 22.6 9.4 27 15.2Z" fill="#243a0f"/>
+    <path d="M7 17.2 10.2 20.6 12.4 19.2 16.6 24.2 20.6 19.6 22.6 21 25 17.2Z" fill="#4f8eb4"/>
+    <rect y="15" width="32" height="2.2" fill="#ffffff"/>
+  </g>
+  <path d="M16 1.5 30.5 16 16 30.5 1.5 16Z" fill="none" stroke="#231f20" stroke-width="2" stroke-linejoin="round"/>
+</svg>
