@@ -11,3 +11,8 @@
 # Astro's build output has content hashes in the file names, so it never changes.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Keep the workers.dev copies (production and pull-request previews) out of
+# search results, so Google only lists lmtautah.org.
+https://:subdomain.lake-mountain-trail.workers.dev/*
+  X-Robots-Tag: noindex

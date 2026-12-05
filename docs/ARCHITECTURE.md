@@ -13,9 +13,9 @@ The LMTA website is a static site built with [Astro](https://astro.build) and se
 | `src/styles/global.css` | Base styles for text, links, buttons, tables, galleries | Developers |
 | `src/components/` | Reusable building blocks (Header, Footer, Banner, Button, …) | Developers |
 | `src/layouts/` | Page shells that put the header, banner, content and footer together | Developers |
-| `src/pages/` | Astro routes. `index.astro` is the home page, and `[...slug].astro` renders every other markdown page | Developers |
+| `src/pages/` | Astro routes. `index.astro` is the home page, and `[...slug].astro` renders every other markdown page, and `sitemap.xml.ts` builds the sitemap for search engines | Developers |
 | `src/content.config.ts` | The frontmatter rules every page must follow | Developers |
-| `public/` | Files copied to the site exactly as they are (favicon, `robots.txt`, `_redirects`, `_headers`) | Rarely |
+| `public/` | Files copied to the site exactly as they are (favicon, `logo.png` for search results, `robots.txt`, `_redirects`, `_headers`) | Rarely |
 | `brand/` | Logo files (SVG/PNG/PDF and the original EPS) and `BRAND.md`, the brand guide | Rarely |
 | `archive/` | A read-only record of the old Weebly site (raw mirror + captured markdown). **Never edit; never build from it** | Nobody |
 | `docs/` | How the site works and how to maintain it | Whoever changes how things work |
