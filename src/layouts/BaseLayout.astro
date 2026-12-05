@@ -37,6 +37,34 @@ function tokenValue(name: string, depth = 0): string | undefined {
   return ref && depth < 5 ? tokenValue(ref, depth + 1) : value;
 }
 const themeColor = tokenValue("--color-header-bg");
+
+// Structured data for search engines, on the home page only: who LMTA is and
+// what the site is called, so a search for the name shows this site.
+// Every value comes from site.config.ts.
+const isHome = Astro.url.pathname === "/";
+const structuredData = isHome
+  ? JSON.stringify([
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: site.name,
+        alternateName: site.shortName,
+        url: siteUrl.href,
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "NGO",
+        name: site.name,
+        alternateName: site.shortName,
+        url: siteUrl.href,
+        logo: new URL("/logo.png", siteUrl).href,
+        description: site.description,
+        email: site.email,
+        address: { "@type": "PostalAddress", addressLocality: "Eagle Mountain", addressRegion: "UT", addressCountry: "US" },
+        sameAs: [site.links.newsletter, site.links.donate],
+      },
+    ])
+  : undefined;
 ---
 
 <!doctype html>
@@ -61,6 +89,7 @@ const themeColor = tokenValue("--color-header-bg");
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {themeColor && <meta name="theme-color" content={themeColor} />}
+    {structuredData && <script type="application/ld+json" set:html={structuredData} />}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>

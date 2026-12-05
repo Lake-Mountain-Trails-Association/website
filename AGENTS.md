@@ -12,7 +12,7 @@ The public website of the **Lake Mountain Trails Association (LMTA)**, a volunte
 npm install          # once, after cloning
 npm run dev          # local preview at http://localhost:4321 (auto-reloads)
 npm run build        # build the site into dist/ (fails on bad frontmatter or missing images)
-npm run check        # type checks + scripts/check-content.mjs (run after build)
+npm run check        # type checks + scripts/check-content.mjs: links, images, emails, search-engine basics (run after build)
 npm run deploy       # build and deploy with Wrangler (needs Cloudflare access; normally Git deploys do this)
 ```
 

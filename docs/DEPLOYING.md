@@ -23,6 +23,24 @@ Nobody needs to run a deploy command.
 3. Under the Worker's **Settings → Domains & Routes**, add the custom domains `lmtautah.org` and `www.lmtautah.org`.
 4. Check that https://lmtautah.org loads and that https://lmtautah.org/does-not-exist shows the site's 404 page.
 
+## Search engines (done once)
+
+The site tells search engines about itself; nobody has to maintain this:
+
+- `/sitemap.xml` lists every page. It is built from `src/content/pages/`, so new pages appear in it automatically and drafts don't.
+- `public/robots.txt` allows all crawling and points to the sitemap.
+- The home page carries structured data (name, "LMTA", logo, location) built from `src/site.config.ts`.
+- `public/_headers` marks the `workers.dev` copies of the site `noindex`, so only lmtautah.org shows in results.
+
+To get the site into Google quickly, an LMTA admin does this once:
+
+1. Go to [Google Search Console](https://search.google.com/search-console) and add a **Domain** property for `lmtautah.org`.
+2. Google shows a TXT record. In Cloudflare, go to **lmtautah.org → DNS → Records → Add record**, choose type `TXT`, name `@`, and paste the value. Then click **Verify** in Search Console.
+3. In Search Console, open **Sitemaps** and submit `https://lmtautah.org/sitemap.xml`.
+4. Optional: in [Bing Webmaster Tools](https://www.bing.com/webmasters), choose **Import from Google Search Console**. This also covers DuckDuckGo and Yahoo.
+
+New sites usually take a few days to a few weeks to show up for a name search.
+
 ## Manual deploy (fallback)
 
 ```bash
