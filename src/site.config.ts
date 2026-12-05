@@ -14,7 +14,7 @@ export const site = {
   legalLine:
     "Lake Mountain Trails Association is an independently operated, Utah incorporated 501(c)(3) headquartered in Eagle Mountain, UT.",
 
-  // TODO(LMTA-20): this group address does not exist yet. Create it before launch.
+  // Google Group "LMTA - Info" (LMTA-20); members are managed in Google Workspace admin.
   email: "info@lmtautah.org",
 
   links: {
