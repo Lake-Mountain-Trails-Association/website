@@ -40,6 +40,12 @@ It will provide additional economic gain to the city from visitors, use a parcel
 
 ## Project timeline
 
+<div class="callout">
+
+**This project status was last updated in April 2024.** For the latest progress, see [our newsletter](https://lakemountaintrailsassociation.substack.com) or [contact us](/contact/).
+
+</div>
+
 Our goal for 100% completion of this project is the Fall of 2024. However, the first major phase of the trail system has already been open for 2 years. Here is a breakdown of the timeline into phases.
 
 ### Phase 1: Completed

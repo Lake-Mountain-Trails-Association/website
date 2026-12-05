@@ -10,7 +10,7 @@ originalUrl: "https://www.lakemountaintrails.org/trail-therapy.html"
 
 ## Trail Therapy Week
 
-This is an annual event where we celebrate what our trails mean to us and give back to them through trail work projects. This year (2024) we have expanded this to mean 3 core events.
+This is an annual event where we celebrate what our trails mean to us and give back to them through trail work projects. In 2024 we expanded it to three core events.
 
 Watch [our newsletter](https://lakemountaintrailsassociation.substack.com) for dates, and see the rest of our [events and programs](/events/).
 

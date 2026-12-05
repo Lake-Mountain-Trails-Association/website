@@ -14,7 +14,7 @@ We hold this event at the bike park on the jump line in the fall to close out th
 
 <div class="callout">
 
-**2024 date TBA**
+**Date:** announced in [our newsletter](https://lakemountaintrailsassociation.substack.com)  
 [Eagle Mountain Bike Park](/eagle-mountain-bike-park/) (Mountain Ranches Bike Park)
 
 </div>

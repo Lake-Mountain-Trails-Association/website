@@ -46,7 +46,7 @@ We become both advocates for trails and partners with all stakeholders (which ar
 
 Having great trails and trail experiences requires that we educate users on things like trail etiquette. It also includes providing great information about our trails so users can access and use them well. These efforts might include trail tours, online information, managing trails on Trailforks, and more.
 
-This year we will also be releasing our first online etiquette course for the general public to take online. We will continue to put effort into producing great educational content for this subject in hopes that it will improve the experience on the trails for all users and keep the quality of our trails high.
+We will continue to put effort into producing great educational content for this subject in hopes that it will improve the experience on the trails for all users and keep the quality of our trails high.
 
 ### 4. Events and programs
 

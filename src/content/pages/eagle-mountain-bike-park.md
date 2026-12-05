@@ -42,6 +42,12 @@ Thank you to the sponsors and supporters that have helped make this happen!
 
 ## Scope of the project
 
+<div class="callout">
+
+**This project status was carried over from our old website and may be out of date.** For the latest progress, see [our newsletter](https://lakemountaintrailsassociation.substack.com) or [contact us](/contact/).
+
+</div>
+
 We have an ambitious scope for this project, and are currently working on Phase 2. Here are the details.
 
 ### Phase 1: Jumpline rebuild (completed)
