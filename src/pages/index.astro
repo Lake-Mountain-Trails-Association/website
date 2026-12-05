@@ -1,0 +1,30 @@
+---
+/**
+ * Home page: the Hero, then the text of src/content/pages/home.md.
+ * If home.md has a banner it sits above the Hero at the usual fixed height.
+ */
+import { getEntry, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Banner from "../components/Banner.astro";
+import Hero from "../components/Hero.astro";
+import { site } from "../site.config";
+
+const home = await getEntry("pages", "home");
+const rendered = home && !home.data.draft ? await render(home) : undefined;
+const Content = rendered?.Content;
+const banner = home?.data.banner;
+---
+
+<BaseLayout title={site.name} description={home?.data.description ?? site.description}>
+  {banner && <Banner slot="banner" image={banner.image} alt={banner.alt} position={banner.position} />}
+  <Hero />
+  {
+    Content && (
+      <div class="page page--home">
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,32 @@
+# Cloudflare redirects: old Weebly (lakemountaintrails.org) paths -> new pages.
+# Format: <old path> <new path or URL> <status>
+
+/index.html                          /                                                   301
+
+# Pages kept on the new site
+/about.html                          /about/                                             301
+/our-vision.html                     /our-vision/                                        301
+/the-board.html                      /the-board/                                         301
+/our-trails.html                     /our-trails/                                        301
+/eagle-mountain-bike-park.html       /eagle-mountain-bike-park/                          301
+/hickman-hill-beginner-trails.html   /hickman-hill-beginner-trails/                      301
+/blm-non-motorized-trails.html       /blm-non-motorized-trails/                          301
+/trail-therapy.html                  /trail-therapy/                                     301
+/cranksgiving.html                   /cranksgiving/                                      301
+/the-hollow-hackathon.html           /the-hollow-hackathon/                              301
+/contact.html                        /contact/                                           301
+
+# Pages that were merged or renamed
+/calendar.html                       /get-involved/                                      301
+/events-and-programs.html            /events/                                            301
+
+# The blog moved to the Substack newsletter
+/blog.html                           https://lakemountaintrailsassociation.substack.com  301
+/blog/*                              https://lakemountaintrailsassociation.substack.com  301
+
+# Dropped stub pages
+/motorized.html                      /our-trails/                                        301
+/biking.html                         /our-trails/                                        301
+/equestrian.html                     /our-trails/                                        301
+/hiking-and-running.html             /our-trails/                                        301
+/untitled.html                       /                                                   301

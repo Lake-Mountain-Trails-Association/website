@@ -1,0 +1,13 @@
+# Cloudflare response headers for the static site.
+# Permissions-Policy only turns off powerful features the site never uses;
+# embeds such as maps and video keep working.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=()
+
+# Astro's build output has content hashes in the file names, so it never changes.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

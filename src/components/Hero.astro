@@ -1,0 +1,105 @@
+---
+/**
+ * Compact home-page hero: full logo, tagline, one-line description and the
+ * Donate / newsletter buttons. Holds the home page's <h1>.
+ */
+import { site } from "../site.config";
+import Button from "./Button.astro";
+import logoFull from "../assets/brand/lmta-logo-full.svg";
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero__inner">
+    <img class="hero__logo" src={logoFull.src} width={logoFull.width} height={logoFull.height} alt="" />
+    <div class="hero__text">
+      <h1 id="hero-heading">
+        <span class="hero__name">{site.name}</span>
+        <span class="hero__tagline">{site.tagline}</span>
+      </h1>
+      <p class="hero__description">{site.description}</p>
+      <div class="hero__actions">
+        <Button href={site.links.donate} variant="primary">Donate</Button>
+        <Button href={site.links.newsletter} variant="secondary">Get the newsletter</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background-color: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero__inner {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: var(--space-4) var(--space-3);
+    text-align: center;
+  }
+
+  .hero__logo {
+    display: block;
+    width: auto;
+    height: 6rem;
+  }
+
+  .hero h1 {
+    margin: 0 0 var(--space-3);
+  }
+
+  .hero__name {
+    display: block;
+    font-size: 1rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .hero__tagline {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem);
+    color: var(--color-primary-dark);
+  }
+
+  .hero__description {
+    max-width: var(--prose-width);
+    margin: 0 auto var(--space-4);
+    font-size: 1.125rem;
+    color: var(--color-ink);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .hero__inner {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: var(--space-5);
+      padding-block: var(--space-5);
+      text-align: left;
+    }
+
+    .hero__logo {
+      height: 11rem;
+    }
+
+    .hero__description {
+      margin-inline: 0;
+    }
+
+    .hero__actions {
+      justify-content: flex-start;
+    }
+  }
+</style>

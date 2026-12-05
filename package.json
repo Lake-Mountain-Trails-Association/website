@@ -1,0 +1,30 @@
+{
+  "name": "lmta-website",
+  "private": true,
+  "type": "module",
+  "description": "Lake Mountain Trails Association website (lmtautah.org)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && node scripts/check-content.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.14",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.171.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261201.1": true
+  },
+  "dependencies": {
+    "@fontsource/cabin": "^5.3.0",
+    "@fontsource/montserrat": "^5.3.0"
+  }
+}

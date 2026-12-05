@@ -1,0 +1,74 @@
+---
+/**
+ * The <html> shell every page uses: meta/SEO tags, favicons, skip link,
+ * header, <main> and footer. Pages put their content in the default slot;
+ * the optional "banner" slot sits between the header and <main>'s content.
+ */
+import "../styles/fonts.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../site.config";
+import tokensCss from "../styles/tokens.css?raw";
+
+interface Props {
+  /** Page title. The site name is appended unless this is the site name. */
+  title: string;
+  /** One or two sentences for search engines and link previews. */
+  description?: string;
+  /** Set on pages that should not be indexed (the 404 page). */
+  noindex?: boolean;
+}
+
+const { title, description = site.description, noindex = false } = Astro.props;
+
+const fullTitle = title === site.name ? site.name : `${title} | ${site.name}`;
+const siteUrl = Astro.site ?? new URL(site.url);
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = new URL("/og-image.png", siteUrl).href;
+
+// <meta name="theme-color"> can't use a CSS variable, so read the header
+// colour straight out of tokens.css at build time.
+// Follows var(--other-token) references a few levels deep.
+function tokenValue(name: string, depth = 0): string | undefined {
+  const value = tokensCss.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim();
+  const ref = value?.match(/^var\((--[\w-]+)\)$/)?.[1];
+  return ref && depth < 5 ? tokenValue(ref, depth + 1) : value;
+}
+const themeColor = tokenValue("--color-header-bg");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${site.name} logo`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {themeColor && <meta name="theme-color" content={themeColor} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot name="banner" />
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,14 @@
+// Cloudflare Workers static-assets config. No server code: Cloudflare just
+// serves the files that `npm run build` puts in dist/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lmta-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Lets Cloudflare build a preview URL for each pull request (`wrangler preview`).
+  "previews": {}
+}

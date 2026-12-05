@@ -1,0 +1,182 @@
+{
+  "$comment": "Lake Mountain Trails Association colour palette. Human-readable guide: brand/BRAND.md. CSS tokens: src/styles/tokens.css. 'source' is 'logo' for colours taken exactly from the vector logo, 'derived' for web colours computed from a logo colour, 'neutral' for added web neutrals. 'cmyk' is the value in the Illustrator EPS source, where known. Contrast ratios are WCAG 2.x against white (#ffffff).",
+  "version": "1.0.0",
+  "colors": [
+    {
+      "name": "Mountain Green",
+      "id": "mountain-green",
+      "hex": "#8dd249",
+      "rgb": [141, 210, 73],
+      "cmyk": [45, 0, 83, 0],
+      "source": "logo",
+      "role": "Upper half of the logo diamond (land). On the web: Donate/call-to-action button fill and footer links. Fills only with dark text on top; never text on white.",
+      "token": "--color-primary, --color-accent, --color-link-on-dark",
+      "contrastOnWhite": 1.83
+    },
+    {
+      "name": "Trail Green",
+      "id": "trail-green",
+      "hex": "#243a0f",
+      "rgb": [36, 58, 15],
+      "cmyk": [64, 23, 100, 71],
+      "source": "logo",
+      "role": "Mountain silhouettes, tree and dotted trail lines in the logo. On the web: footer background and dark green accents. Safe as text.",
+      "token": "--color-primary-dark, --color-footer-bg",
+      "contrastOnWhite": 12.45
+    },
+    {
+      "name": "Lake Blue",
+      "id": "lake-blue",
+      "hex": "#6cc3e4",
+      "rgb": [108, 195, 228],
+      "cmyk": [58, 7, 5, 0],
+      "source": "logo",
+      "role": "Lower half of the logo diamond (water). On the web: decorative fills and the focus outline on dark backgrounds. Never text on white.",
+      "token": "--color-secondary, --color-focus-on-dark",
+      "contrastOnWhite": 1.99
+    },
+    {
+      "name": "Deep Lake Blue",
+      "id": "deep-lake-blue",
+      "hex": "#4f8eb4",
+      "rgb": [79, 142, 180],
+      "cmyk": [72, 31, 18, 3],
+      "source": "logo",
+      "role": "The mountain reflection in the water. Logo/illustration use only; fails AA as body text (3.58:1), so the web uses Deep Lake Blue Text instead.",
+      "token": "--color-logo-deep-lake-blue",
+      "contrastOnWhite": 3.58
+    },
+    {
+      "name": "Wordmark Black",
+      "id": "wordmark-black",
+      "hex": "#1b1d1a",
+      "rgb": [27, 29, 26],
+      "cmyk": null,
+      "source": "logo",
+      "role": "'TRAILS ASSOCIATION' (full logo) and 'LMTA' (acronym logo). On the web: body text, headings, text on green buttons. Probably the EPS rich black C74 M64 Y68 K76 (inferred, not verified).",
+      "token": "--color-ink, --color-heading, --color-on-accent",
+      "contrastOnWhite": 16.97
+    },
+    {
+      "name": "Outline Black",
+      "id": "outline-black",
+      "hex": "#231f20",
+      "rgb": [35, 31, 32],
+      "cmyk": [0, 0, 0, 100],
+      "source": "logo",
+      "role": "Diamond and name-bar outlines and 'LAKE MOUNTAIN' in the full logo. Logo use only; the web uses Wordmark Black for text. CMYK pairing inferred (100K is the usual Illustrator conversion to #231f20).",
+      "token": "--color-logo-outline-black",
+      "contrastOnWhite": 16.3
+    },
+    {
+      "name": "White",
+      "id": "white",
+      "hex": "#ffffff",
+      "rgb": [255, 255, 255],
+      "cmyk": [0, 0, 0, 0],
+      "source": "logo",
+      "role": "Logo name bar. On the web: page and header background, text on dark backgrounds.",
+      "token": "--color-surface, --color-header-bg, --color-on-footer, --color-on-secondary-dark",
+      "contrastOnWhite": 1.0
+    },
+    {
+      "name": "Deep Lake Blue Text",
+      "id": "deep-lake-blue-text",
+      "hex": "#3c6f8e",
+      "rgb": [60, 111, 142],
+      "cmyk": null,
+      "source": "derived",
+      "role": "Deep Lake Blue darkened (same hue and saturation) until it passes AA on white and on both tints with margin. Links, secondary buttons (white text), focus outline.",
+      "token": "--color-secondary-dark, --color-link, --color-focus",
+      "contrastOnWhite": 5.45
+    },
+    {
+      "name": "Deep Lake Blue Hover",
+      "id": "deep-lake-blue-hover",
+      "hex": "#2d536a",
+      "rgb": [45, 83, 106],
+      "cmyk": null,
+      "source": "derived",
+      "role": "Darker Deep Lake Blue for link and secondary-button hover.",
+      "token": "--color-link-hover",
+      "contrastOnWhite": 8.21
+    },
+    {
+      "name": "Mountain Green Text",
+      "id": "mountain-green-text",
+      "hex": "#49751d",
+      "rgb": [73, 117, 29],
+      "cmyk": null,
+      "source": "derived",
+      "role": "Mountain Green darkened (same hue and saturation) until it passes AA on white and on both tints. For green text, icons or rules on light backgrounds.",
+      "token": "--color-primary-text",
+      "contrastOnWhite": 5.46
+    },
+    {
+      "name": "Mountain Green Hover",
+      "id": "mountain-green-hover",
+      "hex": "#7dbb40",
+      "rgb": [125, 187, 64],
+      "cmyk": null,
+      "source": "derived",
+      "role": "Mountain Green mixed 15% toward Trail Green. Donate button hover; Wordmark Black text on it is 7.32:1.",
+      "token": "--color-accent-hover",
+      "contrastOnWhite": 2.32
+    },
+    {
+      "name": "Meadow Tint",
+      "id": "meadow-tint",
+      "hex": "#f4faed",
+      "rgb": [244, 250, 237],
+      "cmyk": null,
+      "source": "derived",
+      "role": "10% Mountain Green on white. Callouts and alternating section backgrounds.",
+      "token": "--color-surface-alt",
+      "contrastOnWhite": 1.06
+    },
+    {
+      "name": "Lake Tint",
+      "id": "lake-tint",
+      "hex": "#edf8fc",
+      "rgb": [237, 248, 252],
+      "cmyk": null,
+      "source": "derived",
+      "role": "12% Lake Blue on white. Alternative light panel background.",
+      "token": "--color-surface-lake",
+      "contrastOnWhite": 1.08
+    },
+    {
+      "name": "Muted Ink",
+      "id": "muted-ink",
+      "hex": "#4a4d48",
+      "rgb": [74, 77, 72],
+      "cmyk": null,
+      "source": "neutral",
+      "role": "Secondary text: captions, dates, meta. Warm grey in the same family as Wordmark Black.",
+      "token": "--color-ink-muted",
+      "contrastOnWhite": 8.58
+    },
+    {
+      "name": "Strong Border",
+      "id": "strong-border",
+      "hex": "#767a72",
+      "rgb": [118, 122, 114],
+      "cmyk": null,
+      "source": "neutral",
+      "role": "Edges that must be visible (form inputs, toggles). Meets the 3:1 non-text contrast rule.",
+      "token": "--color-border-strong",
+      "contrastOnWhite": 4.38
+    },
+    {
+      "name": "Soft Border",
+      "id": "soft-border",
+      "hex": "#d9ddd4",
+      "rgb": [217, 221, 212],
+      "cmyk": null,
+      "source": "neutral",
+      "role": "Decorative dividers and card edges only (1.38:1). Never the only edge of a control.",
+      "token": "--color-border",
+      "contrastOnWhite": 1.38
+    }
+  ]
+}

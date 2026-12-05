@@ -1,0 +1,74 @@
+/*
+ * Brand design tokens. Values come from brand/BRAND.md (palette sources and
+ * contrast ratios are documented there). Components use only these
+ * variables, so changing a colour or font here changes it everywhere.
+ *
+ * Rules of thumb:
+ * - Base colours (--color-primary, --color-secondary, --color-accent) are the
+ *   exact logo colours. They are light: use them as fills with dark text
+ *   (--color-ink) on top, never as text on white.
+ * - Text colours (--color-ink*, --color-link*, --color-primary-dark,
+ *   --color-secondary-dark, --color-primary-text) all pass WCAG AA (4.5:1)
+ *   on --color-surface and --color-surface-alt.
+ * Never rename or remove a variable: components depend on the names.
+ */
+:root {
+  /* Core roles (names are stable) */
+  --color-primary: #8dd249;        /* mountain green, exact logo colour. Fills only; 1.83:1 on white, so never text */
+  --color-primary-dark: #243a0f;   /* trail green, exact logo colour (mountains, tree, trail). 12.45:1 on white */
+  --color-secondary: #6cc3e4;      /* lake blue, exact logo colour. Fills only; 1.99:1 on white */
+  --color-secondary-dark: #3c6f8e; /* accessible deep lake blue, DERIVED (logo #4f8eb4 is only 3.58:1). 5.45:1 on white */
+  --color-accent: #8dd249;         /* call-to-action buttons (Donate): mountain green fill */
+  --color-on-accent: #1b1d1a;      /* text on accent buttons: 9.25:1 */
+  --color-ink: #1b1d1a;            /* body text, logo wordmark black. 16.97:1 on white */
+  --color-ink-muted: #4a4d48;      /* captions, dates, secondary text. 8.58:1 on white */
+  --color-surface: #ffffff;
+  --color-surface-alt: #f4faed;    /* 10% mountain green tint: callouts, alternating sections */
+  --color-border: #d9ddd4;         /* decorative dividers only (1.38:1) */
+  --color-header-bg: #ffffff;      /* the logo is drawn for a white background */
+  --color-footer-bg: #243a0f;      /* trail green */
+  --color-on-footer: #ffffff;      /* 12.45:1 on footer */
+
+  /* Additional tokens (added by the brand pass) */
+  --color-heading: #1b1d1a;        /* headings match the black logo wordmark */
+  --color-primary-text: #49751d;   /* accessible mountain green for green text on light backgrounds, DERIVED. 5.46:1 */
+  --color-link: #3c6f8e;           /* = --color-secondary-dark. Keep links underlined */
+  --color-link-hover: #2d536a;     /* 8.21:1 on white */
+  --color-link-on-dark: #8dd249;   /* links in the footer: 6.79:1 on --color-footer-bg */
+  --color-accent-hover: #7dbb40;   /* Donate hover: 7.32:1 with --color-on-accent */
+  --color-on-secondary-dark: #ffffff; /* text on --color-secondary-dark buttons: 5.45:1 */
+  --color-surface-lake: #edf8fc;   /* 12% lake blue tint, an alternative light panel */
+  --color-border-strong: #767a72;  /* form inputs and other UI edges that must be seen (>= 3:1) */
+  --color-focus: #3c6f8e;          /* focus outline on light backgrounds */
+  --color-focus-on-dark: #6cc3e4;  /* focus outline in the footer: 6.26:1 */
+
+  /* Exact logo colours, for illustrations or reproducing the mark. Not for text. */
+  --color-logo-mountain-green: #8dd249;
+  --color-logo-trail-green: #243a0f;
+  --color-logo-lake-blue: #6cc3e4;
+  --color-logo-deep-lake-blue: #4f8eb4;
+  --color-logo-wordmark-black: #1b1d1a;
+  --color-logo-outline-black: #231f20;
+
+  --font-heading: "Montserrat", system-ui, sans-serif;
+  --font-body: "Cabin", system-ui, sans-serif;
+  /* Only these weights are loaded (src/styles/fonts.css). Others will be faked by the browser. */
+  --font-weight-heading: 700;      /* Montserrat Bold */
+  --font-weight-ui: 600;           /* Montserrat SemiBold: menu, buttons, labels */
+  --font-weight-body: 400;         /* Cabin Regular (and Italic) */
+  --font-weight-bold: 700;         /* Cabin Bold: <strong> in body text */
+
+  --radius: 0.5rem;
+  --shadow: 0 1px 3px rgb(27 29 26 / 0.12);
+  --content-width: 72rem;
+  --prose-width: 46rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  /* Banner height is capped so photos never take over the page. */
+  --banner-height: clamp(9rem, 22vw, 18rem);
+}
