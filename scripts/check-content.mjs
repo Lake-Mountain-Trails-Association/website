@@ -8,6 +8,11 @@
  *   - an image src (or srcset entry) is missing or points at a missing file
  *   - the old domain "lakemountaintrails.org" appears anywhere
  *   - an email address other than the one in src/site.config.ts appears
+ *   - search-engine basics are missing: every page needs a <title>, a meta
+ *     description and a canonical link (or noindex, like the 404 page);
+ *     sitemap.xml must list every indexable page; robots.txt must allow
+ *     crawling and point to the sitemap; the home page needs valid JSON-LD;
+ *     _headers must keep the workers.dev copies out of search results
  *
  * No dependencies: plain Node.
  */
@@ -113,6 +118,77 @@ for (const file of htmlFiles) {
     if (email.toLowerCase() !== allowedEmail) others.add(email);
   }
   for (const email of others) report(`unexpected email address ${email} (only ${allowedEmail} is allowed)`);
+}
+
+// --- Search-engine basics -------------------------------------------------
+const siteUrl = readFileSync(join(root, "astro.config.mjs"), "utf8").match(/^\s*site\s*:\s*["'`]([^"'`]+)["'`]/m)?.[1];
+if (!siteUrl) problems.push("astro.config.mjs: no `site: \"https://...\"` set");
+const origin = siteUrl ? new URL(siteUrl).origin : "";
+
+/** Page path ("/about/") for an HTML file in dist/. */
+const pagePath = (file) => "/" + relative(dist, file).replace(/\\/g, "/").replace(/index\.html$/, "").replace(/\.html$/, "");
+
+const indexable = [];
+for (const file of htmlFiles) {
+  const html = readFileSync(file, "utf8");
+  const name = relative(dist, file);
+  const report = (msg) => problems.push(`${name}: ${msg}`);
+  const noindex = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html);
+
+  const title = html.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim();
+  if (!title) report("no <title>");
+  const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1]?.trim();
+  if (!description) report("no meta description");
+  if (noindex) continue;
+
+  indexable.push(pagePath(file));
+  const canonical = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i)?.[1];
+  if (!canonical) report("no canonical link (add one, or mark the page noindex)");
+  else if (origin && canonical !== origin + pagePath(file)) report(`canonical ${canonical} should be ${origin + pagePath(file)}`);
+}
+
+// Home page structured data (JSON-LD) must exist and parse.
+const homeFile = join(dist, "index.html");
+if (existsSync(homeFile)) {
+  const blocks = [...readFileSync(homeFile, "utf8").matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  if (blocks.length === 0) problems.push("index.html: no JSON-LD structured data");
+  for (const [, json] of blocks) {
+    try {
+      JSON.parse(json);
+    } catch {
+      problems.push("index.html: JSON-LD structured data is not valid JSON");
+    }
+  }
+}
+
+// sitemap.xml lists exactly the indexable pages, on the real domain.
+const sitemapFile = join(dist, "sitemap.xml");
+if (!existsSync(sitemapFile)) {
+  problems.push("sitemap.xml: missing");
+} else {
+  const listed = [...readFileSync(sitemapFile, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, u]) => u.trim());
+  for (const url of listed) {
+    if (origin && !url.startsWith(origin + "/")) problems.push(`sitemap.xml: ${url} is not on ${origin}`);
+    else if (!resolvesInDist(new URL(url).pathname)) problems.push(`sitemap.xml: ${url} has no page`);
+  }
+  const listedPaths = new Set(listed.map((u) => new URL(u).pathname));
+  for (const path of indexable) if (!listedPaths.has(path)) problems.push(`sitemap.xml: missing ${path}`);
+}
+
+// robots.txt allows crawling and points to the sitemap.
+const robotsFile = join(dist, "robots.txt");
+if (!existsSync(robotsFile)) {
+  problems.push("robots.txt: missing");
+} else {
+  const robots = readFileSync(robotsFile, "utf8");
+  if (/^\s*Disallow:\s*\/\s*$/im.test(robots)) problems.push("robots.txt: blocks the whole site (Disallow: /)");
+  if (origin && !robots.includes(`Sitemap: ${origin}/sitemap.xml`)) problems.push(`robots.txt: no "Sitemap: ${origin}/sitemap.xml" line`);
+}
+
+// workers.dev copies are noindex, so only the real domain is listed.
+const headersFile = join(dist, "_headers");
+if (!existsSync(headersFile) || !/workers\.dev\/\*\s*\n\s+X-Robots-Tag:\s*noindex/i.test(readFileSync(headersFile, "utf8"))) {
+  problems.push("_headers: no `X-Robots-Tag: noindex` rule for the workers.dev URLs");
 }
 
 if (htmlFiles.length === 0) {
