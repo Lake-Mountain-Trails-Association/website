@@ -97,3 +97,20 @@ I have always loved trails and have spent countless hours studying maps. My favo
 I believe Lake Mountain offers some of the most unique and exciting riding in the region. I am passionate about seeing it grow into a premier biking hub in Utah.
 
 </div>
+
+<div class="profile">
+
+![Headshot of Adam Meese](../../assets/images/board-adam-meese.jpg)
+
+### Adam Meese
+**Board Member**
+
+Adam Meese and his family have called Eagle Mountain home since 2018. He and his wife, Sydney, have four kids.
+
+Adam has loved mountain biking and hiking since high school and has always enjoyed getting outside and trying new things. He earned a bachelor’s degree in Biology from BYU–Hawaii and a master’s degree in Biotechnology from the University of Utah. When he’s not working, he enjoys spending time with his family, hiking, mountain biking, rock climbing, skiing, and playing ping pong. He’s also up for trying just about anything at least once!
+
+Adam sees trails as more than just places to recreate. They’re a chance to have adventures, enjoy nature, and support physical, emotional, and mental well-being. He’s grateful for the time and effort of the people who came before him and built the trails he and others have enjoyed over the years, both in Eagle Mountain and beyond. He’s excited to give back to the outdoor community through his involvement with the Lake Mountain Trails Association and by coaching on the Cedar Valley Mountain Bike Team.
+
+Adam thinks the Lake Mountain trail system is one of the best in the country and is excited to help it keep growing and improving!
+
+</div>
